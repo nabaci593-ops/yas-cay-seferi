@@ -1,0 +1,40 @@
+YAŞ ÇAY SEFERİ – APK YAPMA REHBERİ
+==================================
+
+Bu klasör hazır bir Android uygulama projesidir. Oyun (index.html ve modeller)
+app/src/main/assets klasörünün içinde. Uygulama oyunu tam ekran, yatay olarak açar,
+kayıtların telefonda saklanır.
+
+YOL 1 – BİLGİSAYARSIZ: GitHub ile (önerilen, ücretsiz)
+-----------------------------------------------------
+1) github.com'da ücretsiz hesap aç (telefondan da olur).
+2) Sağ üstteki "+" → "New repository" → ad: yas-cay-seferi → Public → Create.
+3) "uploading an existing file" bağlantısına bas, bu klasördeki HER ŞEYİ sürükle
+   (app, gradle, .github klasörleri ve gradlew, build.gradle, settings.gradle,
+   gradle.properties dosyaları) → "Commit changes".
+   Not: .github klasörü gizli görünebilir; görünmüyorsa zip'i bilgisayarda açıp yükle.
+4) Üstteki "Actions" sekmesine gir. "APK oluştur" işi kendiliğinden başlar (5-8 dk).
+   Başlamazsa "APK oluştur" → "Run workflow".
+5) İş yeşil tik olunca içine gir, en altta "Artifacts" → YasCaySeferi-apk indir.
+   İçindeki app-release.apk dosyasını telefona at ve kur
+   (telefon "bilinmeyen kaynak" izni isterse ver).
+
+YOL 2 – Android Studio ile
+--------------------------
+1) Android Studio'yu kur, "Open" ile bu klasörü aç.
+2) Üst menü: Build → Build Bundle(s) / APK(s) → Build APK(s).
+3) Çıkan app/build/outputs/apk/... dosyasını telefona kur.
+
+OYUNU GÜNCELLEMEK
+-----------------
+Oyunda değişiklik olunca sadece app/src/main/assets/index.html (ve değişen
+models dosyalarını) yenisiyle değiştir, APK'yı tekrar oluştur.
+versionCode'u (app/build.gradle) her yeni sürümde 1 artırırsan telefonda
+üstüne kurulur, kayıtların silinmez.
+
+NOTLAR
+------
+- İlk açılışta internet gerekir (three.js grafik motoru internetten iner),
+  sonraki açılışlarda önbellekten gelir.
+- Bu APK test ve arkadaşlarınla paylaşmak içindir. Google Play'e koymak için
+  kendi imza anahtarınla "AAB" oluşturmak gerekir; o aşamaya gelince söyle.
